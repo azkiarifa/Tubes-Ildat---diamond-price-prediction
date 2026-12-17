@@ -38,6 +38,7 @@ from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from sklearn.model_selection import GridSearchCV, train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OrdinalEncoder, StandardScaler
+from sklearn.tree import DecisionTreeRegressor
 
 # ==============================================================================
 # 1. KONFIGURASI GLOBAL PROYEK
@@ -316,30 +317,35 @@ def build_model_specs() -> list[dict[str, Any]]:
                 "model__max_depth": [3, 5, 7],
             },
         },
-        # ======================================================================
-        # CONTOH CARA MENAMBAH MODEL KE-5 (MISAL ADABOOST) DI KEMUDIAN HARI:
-        # Cukup hapus tanda komentar (#) di bawah ini dan jalankan ulang script!
-        # ======================================================================
-        # {
-        #     "id": "adaboost",
-        #     "name": "AdaBoost",
-        #     "author": "Nama Anggota 5",
-        #     "filename": "adaboost_pipeline.joblib",
-        #     "color": "#F43F5E",
-        #     "hpo_method": "GridSearchCV (5-Fold CV)",
-        #     "estimator": AdaBoostRegressor(
-        #         n_estimators=100,
-        #         learning_rate=0.1,
-        #         loss="square",
-        #         random_state=RANDOM_STATE,
-        #     ),
-        #     "best_params": {
-        #         "n_estimators": 100,
-        #         "learning_rate": 0.1,
-        #         "loss": "square",
-        #     },
-        #     "param_grid": None,
-        # },
+        {
+         "id": "adaboost",
+         "name": "AdaBoost",
+         "author": "Faiz Syafiq Nabily",
+         "filename": "adaboost_pipeline.joblib",
+         "color": "#F43F5E",
+         "hpo_method": "RandomizedSearchCV (3-Fold CV + Seleksi Fitur f_regression)",
+         "estimator": AdaBoostRegressor(
+             estimator=DecisionTreeRegressor(
+                 max_depth=12,
+                 min_samples_split=10,
+                 min_samples_leaf=3,
+                 random_state=RANDOM_STATE,
+             ),
+             n_estimators=120,
+             learning_rate=0.3,
+             loss="square",
+             random_state=RANDOM_STATE,
+         ),
+         "best_params": {
+             "estimator__max_depth": 12,
+             "estimator__min_samples_split": 10,
+             "estimator__min_samples_leaf": 3,
+             "n_estimators": 120,
+             "learning_rate": 0.3,
+             "loss": "square",
+         },
+         "param_grid": None,
+     },
     ]
 
 
